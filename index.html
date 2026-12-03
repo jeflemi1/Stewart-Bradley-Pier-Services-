@@ -109,9 +109,151 @@
     ]
   }
   </script>
+  <!-- STORM BANNER - temporary, remove ~Feb 2027. Homepage only. -->
+  <style id="storm-banner-css">
+    /* STORM BANNER - temporary, remove ~Feb 2027 */
+    :root { --storm-banner-height: 60px; }
+    /* Fixed heights match the bar's content (plus a few pixels) so the header
+       offset is correct on first paint. Phone <=640, tablet 641-900, desktop >900. */
+    @media (max-width: 900px) { :root { --storm-banner-height: 92px; } }
+    @media (max-width: 640px) { :root { --storm-banner-height: 76px; } }
+
+    body.has-storm-banner .storm-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: var(--storm-banner-height);
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 1px solid rgba(58, 176, 158, .4);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    body.has-storm-banner .storm-banner-inner {
+      width: min(calc(100% - 48px), var(--max));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px 22px;
+      padding: 8px 0;
+      min-height: 0;
+    }
+    body.has-storm-banner .storm-banner-text {
+      margin: 0;
+      min-width: 0;
+      font-size: .92rem;
+      font-weight: 650;
+      line-height: 1.35;
+      letter-spacing: -.01em;
+      color: #f4f1e9;
+    }
+    body.has-storm-banner .storm-banner-text-short { display: none; }
+    body.has-storm-banner .storm-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    body.has-storm-banner .storm-banner .btn {
+      min-height: 36px;
+      padding: 0 16px;
+      font-size: .8rem;
+      width: auto;
+      white-space: nowrap;
+      letter-spacing: 0;
+    }
+    body.has-storm-banner .storm-banner .btn:hover { transform: none; }
+    body.has-storm-banner .storm-banner .btn-secondary {
+      color: #fff;
+      border-color: rgba(255, 255, 255, .55);
+      background: transparent;
+      backdrop-filter: none;
+    }
+    body.has-storm-banner .storm-banner .btn-secondary:hover {
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+    }
+    body.has-storm-banner .site-header {
+      top: var(--storm-banner-height);
+      inset: var(--storm-banner-height) 0 auto;
+    }
+    body.has-storm-banner .hero-content {
+      padding-top: calc(80px + var(--storm-banner-height));
+    }
+    body.has-storm-banner .skip-link:focus {
+      top: calc(var(--storm-banner-height) + 8px);
+    }
+    body.has-storm-banner #contact {
+      scroll-margin-top: calc(var(--storm-banner-height) + 100px);
+    }
+    @media (max-width: 980px) {
+      /* Menu is positioned against the header, which already sits below the banner. */
+      body.has-storm-banner .site-header .nav { top: 82px; }
+    }
+    @media (max-width: 900px) {
+      body.has-storm-banner .storm-banner-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+        width: min(calc(100% - 32px), var(--max));
+        padding: 10px 0;
+      }
+      body.has-storm-banner .storm-banner-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+    @media (max-width: 640px) {
+      body.has-storm-banner .storm-banner-inner {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 6px 10px;
+        width: min(calc(100% - 24px), var(--max));
+        padding: 6px 0;
+      }
+      body.has-storm-banner .storm-banner-text {
+        font-size: clamp(.74rem, 3.3vw, .84rem);
+        line-height: 1.25;
+        text-align: center;
+      }
+      body.has-storm-banner .storm-banner-text-long { display: none; }
+      body.has-storm-banner .storm-banner-text-short { display: inline; }
+      body.has-storm-banner .storm-banner-call { display: none; }
+      body.has-storm-banner .hero {
+        align-items: flex-start;
+        height: auto;
+        min-height: 100svh;
+      }
+      body.has-storm-banner .hero-content {
+        padding-top: calc(82px + var(--storm-banner-height) + 16px) !important;
+      }
+      body.has-storm-banner #contact {
+        scroll-margin-top: calc(var(--storm-banner-height) + 96px);
+      }
+    }
+  </style>
 </head>
-<body id="top">
+<body id="top" class="has-storm-banner">
   <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="storm-banner" aria-label="Storm notice">
+    <div class="storm-banner-inner">
+      <p class="storm-banner-text">
+        <span class="storm-banner-text-long">Pier damage from the Thanksgiving storm? We're scheduling storm assessments now.</span>
+        <span class="storm-banner-text-short">Thanksgiving storm damage? Get an assessment.</span>
+      </p>
+      <div class="storm-banner-actions">
+        <a class="btn btn-primary" href="#contact">Request a Storm Assessment</a>
+        <a class="btn btn-secondary storm-banner-call" href="tel:+17579828082">Call or Text (757) 982-8082</a>
+      </div>
+    </div>
+  </aside>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Stewart Bradley Pier Services home">
@@ -256,5 +398,29 @@
   
   <footer class="site-footer"><div class="container footer-grid"><div class="footer-brand"><img src="assets/logos/logo-white.webp" alt="Stewart Bradley Pier Services"><p>Stewart Bradley Pier Services</p><p>Built for Life on the Water.</p></div><div><strong>Stewart Bradley Companies, LLC</strong><p>Virginia Class A Contractor<br>License #2705160892</p><p>Land-side renovations and general contracting: <a class="companies-link" href="https://www.stewartbradleycompanies.com/">Stewart Bradley Companies</a></p></div><div><strong>Suffolk, Virginia</strong><p><a href="tel:+17579828082">(757) 982-8082</a><br><a href="mailto:contact@stewartbradleypierservices.com">contact@stewartbradleypierservices.com</a></p></div></div><div class="container footer-bottom">© <span id="year"></span> Stewart Bradley Companies, LLC. All rights reserved.&nbsp;·&nbsp; <a href="https://757waterfront.com/directory/stewart-bradley-pier-services/" style="color:inherit;opacity:.75">Stewart Bradley Pier Services on 757 Waterfront</a></div></footer>
   <script src="script.js"></script>
+  <script id="storm-banner-js">
+    /* STORM BANNER - temporary, remove ~Feb 2027.
+       CSS already reserves --storm-banner-height. This only grows it if text
+       wraps past that reserved height (no inline override when it fits). */
+    (function () {
+      function s() {
+        var b = document.querySelector('.storm-banner');
+        if (!b) return;
+        document.documentElement.style.removeProperty('--storm-banner-height');
+        var reserved = b.getBoundingClientRect().height;
+        var prev = b.style.height;
+        b.style.height = 'auto';
+        var natural = b.getBoundingClientRect().height;
+        b.style.height = prev;
+        if (natural > reserved + 1) {
+          document.documentElement.style.setProperty('--storm-banner-height', Math.ceil(natural) + 'px');
+        }
+      }
+      s();
+      window.addEventListener('resize', s);
+      window.addEventListener('load', s);
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', s);
+    })();
+  </script>
 </body>
 </html>
