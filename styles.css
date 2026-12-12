@@ -159,3 +159,43 @@ a.service-card:focus-visible{outline:2px solid var(--teal);outline-offset:-2px;z
 @media(max-width:640px){
   .hero h1 .hero-h1-motto{font-size:clamp(1.2rem,5.4vw,1.55rem)}
 }
+
+/* Re-decking page: 4:5 portrait and 16:9 feature keep their intrinsic ratios. */
+.page-photo.page-photo-portrait img{
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  border-radius:8px;
+}
+@media(max-width:980px){
+  .page-photo.page-photo-portrait{
+    width:min(100%,22.5rem);
+    margin-inline:auto;
+    justify-self:center;
+  }
+}
+.page-feature{padding:28px 0 80px}
+.page-feature-photo{margin:0}
+.page-feature-photo img{
+  width:100%;
+  max-width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:8px;
+  box-shadow:var(--shadow);
+}
+.page-feature-photo figcaption{
+  margin-top:12px;
+  color:var(--muted);
+  font-size:.76rem;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+@media(max-width:640px){
+  .page-feature{padding:20px 0 48px}
+}
